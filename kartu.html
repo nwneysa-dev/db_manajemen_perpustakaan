@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kartu Anggota — Fayra Khairina</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="topbar">
+    <div class="topbar__brand">
+      <span class="topbar__mark" aria-hidden="true">PN</span>
+      <div>
+        <p class="topbar__name">Perpustakaan Nusantara</p>
+        <p class="topbar__sub">Modul Anggota &amp; Kartu</p>
+      </div>
+    </div>
+
+    <nav class="topbar__nav" aria-label="Navigasi utama">
+      <a href="index.html" class="topbar__link">Daftar anggota</a>
+      <a href="kartu.html" class="topbar__link" aria-current="page">Kartu anggota</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <p class="jejak"><a href="index.html">&larr; Kembali ke daftar anggota</a></p>
+
+    <div class="tata-kartu">
+
+      <section class="panel" aria-labelledby="judul-kartu">
+        <h1 id="judul-kartu" class="panel__judul">Kartu anggota</h1>
+        <p class="panel__catatan">Pratinjau sebelum dicetak. Ukuran cetak mengikuti kartu standar 85,6 &times; 54 mm.</p>
+
+        <article class="kartu">
+          <div class="kartu__atas">
+            <span class="kartu__lembaga">Perpustakaan Nusantara</span>
+            <span class="kartu__tipe">Mahasiswa</span>
+          </div>
+
+          <div class="kartu__isi">
+            <p class="kartu__foto" aria-hidden="true">FK</p>
+            <div>
+              <p class="kartu__nama">Fayra Khairina</p>
+              <p class="kartu__nomor">PN-2024-00317</p>
+              <p class="kartu__masa">Berlaku s.d. 31 Agustus 2027</p>
+            </div>
+          </div>
+
+          <div class="kartu__bawah">
+            <div class="kartu__barcode" role="img" aria-label="Kode batang nomor kartu PN-2024-00317"></div>
+            <span class="kartu__kode">PN 2024 00317</span>
+          </div>
+        </article>
+
+        <div class="aksi-kartu">
+          <button type="button" class="tombol tombol--utama" onclick="window.print()">Cetak kartu</button>
+          <a class="tombol tombol--garis" href="index.html">Pilih anggota lain</a>
+        </div>
+      </section>
+      <section class="panel" aria-labelledby="judul-profil">
+        <h2 id="judul-profil" class="panel__judul">Profil anggota</h2>
+
+        <dl class="profil">
+          <div class="profil__baris">
+            <dt>Nama lengkap</dt>
+            <dd>Fayra Khairina</dd>
+          </div>
+          <div class="profil__baris">
+            <dt>Nomor kartu</dt>
+            <dd class="kolom-nomor">PN-2024-00317</dd>
+          </div>
+          <div class="profil__baris">
+            <dt>Tipe keanggotaan</dt>
+            <dd>Mahasiswa &mdash; maksimal 5 pinjaman, 14 hari</dd>
+          </div>
+          <div class="profil__baris">
+            <dt>Status kartu</dt>
+            <dd><span class="label label--aktif">Aktif</span></dd>
+          </div>
+          <div class="profil__baris">
+            <dt>Tanggal bergabung</dt>
+            <dd>01 September 2024</dd>
+          </div>
+          <div class="profil__baris">
+            <dt>Berlaku sampai</dt>
+            <dd>31 Agustus 2027</dd>
+          </div>
+          <div class="profil__baris">
+            <dt>Surel</dt>
+            <dd>fayraka@gmail.com</dd>
+          </div>
+          <div class="profil__baris">
+            <dt>Telepon</dt>
+            <dd>08123456789</dd>
+          </div>
+          <div class="profil__baris">
+            <dt>Alamat</dt>
+            <dd>Jl. Lembang</dd>
+          </div>
+        </dl>
+        <aside class="riwayat">
+          <h3 class="riwayat__judul">Riwayat pencetakan kartu</h3>
+          <ul class="riwayat__daftar">
+            <li>
+              <span class="riwayat__tanggal">01 Sep 2024</span>
+              <span>Cetak pertama oleh petugas loket A</span>
+            </li>
+            <li>
+              <span class="riwayat__tanggal">14 Feb 2026</span>
+              <span>Cetak ulang, kartu lama hilang</span>
+            </li>
+            <li>
+              <span class="riwayat__tanggal">03 Mei 2026</span>
+              <span>Perpanjangan masa berlaku 1 tahun</span>
+            </li>
+          </ul>
+        </aside>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="identitas">
+    <h2 class="identitas__judul">Identitas pengembang</h2>
+    <dl class="identitas__daftar">
+      <div>
+        <dt>Nama</dt>
+        <dd>Neysa Nurlita Widyani</dd>
+      </div>
+      <div>
+        <dt>NIM</dt>
+        <dd>102022500149</dd>
+      </div>
+      <div>
+        <dt>Kelas</dt>
+        <dd>Pengembangan Aplikasi Web (BBK2DAB3)</dd>
+      </div>
+      <div>
+        <dt>Kelompok</dt>
+        <dd>Kelompok Sistem Perpustakaan</dd>
+      </div>
+      <div>
+        <dt>Modul</dt>
+        <dd>Modul Anggota &amp; Kartu</dd>
+      </div>
+    </dl>
+    <p class="identitas__tutup">Tugas Individu Week 1 — Membuat Halaman HTML &amp; CSS</p>
+  </footer>
+
+</body>
+</html>

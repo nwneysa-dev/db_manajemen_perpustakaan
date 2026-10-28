@@ -1,0 +1,72 @@
+:root {
+    --tinta: #16261C;
+    --hijau: #21402F;
+    --hijau-terang: #3B6B4C;
+    --hijau-tua: #143122;
+    --hijau-sedang: #4F7A5C;
+    --kertas: #F1F4F1;
+    --putih: #FFFFFF;
+    --garis: #D3DBD3;
+    --abu: #5C6960;
+    --stempel: var(--hijau-tua);
+    --amber: var(--hijau-sedang);
+    --radius: 10px;
+    --lebar-konten: 1080px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--tinta);
+    background-color: var(--kertas);
+    padding: 20px;
+}
+
+.container {
+    max-width: var(--lebar-konten);
+    margin: 0 auto;
+    background-color: var(--putih);
+    padding: 30px;
+    border-radius: var(--radius);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+h1, h2, h3 {
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--hijau-tua);
+    margin-bottom: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    background-color: var(--putih);
+}
+
+th, td {
+    border: 1px solid var(--garis);
+    padding: 12px 15px;
+    text-align: left;
+}
+
+th {
+    background-color: var(--hijau);
+    color: var(--putih);
+    font-weight: 600;
+}
+
+tr:nth-child(even) {
+    background-color: var(--kertas);
+}
+
+tr:hover {
+    background-color: rgba(59, 107, 76, 0.05);
+}
