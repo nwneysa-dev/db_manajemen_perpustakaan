@@ -1,7 +1,7 @@
 <?php
 include 'koneksi.php';
 
-$id = isset($_GET['id']) ? $_GET['id'] : 1; // Default ke id 1 jika kosong
+$id = isset($_GET['id']) ? mysqli_real_escape_string($conn, $_GET['id']) : 1;
 
 $query = mysqli_query($conn, "SELECT * FROM anggota WHERE id='$id'");
 $data = mysqli_fetch_assoc($query);
@@ -26,12 +26,11 @@ if ($data) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kartu Anggota — <?= $data['nama'] ?? 'Anggota'; ?></title>
+  <title>Kartu Anggota — <?= htmlspecialchars($data['nama'] ?? 'Anggota'); ?></title>
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-
   <header class="topbar">
     <div class="topbar__brand">
       <span class="topbar__mark" aria-hidden="true">PN</span>
@@ -51,7 +50,6 @@ if ($data) {
     <p class="jejak"><a href="index.php">&larr; Kembali ke daftar anggota</a></p>
 
     <div class="tata-kartu">
-
       <section class="panel" aria-labelledby="judul-kartu">
         <h1 id="judul-kartu" class="panel__judul">Kartu anggota</h1>
         <p class="panel__catatan">Pratinjau sebelum dicetak. Ukuran cetak mengikuti kartu standar 85,6 &times; 54 mm.</p>
@@ -59,21 +57,21 @@ if ($data) {
         <article class="kartu">
           <div class="kartu__atas">
             <span class="kartu__lembaga">Perpustakaan Nusantara</span>
-            <span class="kartu__tipe"><?= $data['tipe'] ?? '-'; ?></span>
+            <span class="kartu__tipe"><?= htmlspecialchars($data['tipe'] ?? '-'); ?></span>
           </div>
 
           <div class="kartu__isi">
-            <p class="kartu__foto" aria-hidden="true"><?= $inisial; ?></p>
+            <p class="kartu__foto" aria-hidden="true"><?= htmlspecialchars($inisial); ?></p>
             <div>
-              <p class="kartu__nama"><?= $data['nama'] ?? '-'; ?></p>
-              <p class="kartu__nomor"><?= $data['nomor_kartu'] ?? '-'; ?></p>
-              <p class="kartu__masa">Berlaku s.d. <?= $data['berlaku_sampai'] ?? '-'; ?></p>
+              <p class="kartu__nama"><?= htmlspecialchars($data['nama'] ?? '-'); ?></p>
+              <p class="kartu__nomor"><?= htmlspecialchars($data['nomor_kartu'] ?? '-'); ?></p>
+              <p class="kartu__masa">Berlaku s.d. <?= htmlspecialchars($data['berlaku_sampai'] ?? '31 Agustus 2027'); ?></p>
             </div>
           </div>
 
           <div class="kartu__bawah">
             <div class="kartu__barcode" role="img" aria-label="Kode batang nomor kartu"></div>
-            <span class="kartu__kode"><?= str_replace('-', ' ', $data['nomor_kartu'] ?? ''); ?></span>
+            <span class="kartu__kode"><?= htmlspecialchars(str_replace('-', ' ', $data['nomor_kartu'] ?? '')); ?></span>
           </div>
         </article>
 
@@ -89,15 +87,15 @@ if ($data) {
         <dl class="profil">
           <div class="profil__baris">
             <dt>Nama lengkap</dt>
-            <dd><?= $data['nama'] ?? '-'; ?></dd>
+            <dd><?= htmlspecialchars($data['nama'] ?? '-'); ?></dd>
           </div>
           <div class="profil__baris">
             <dt>Nomor kartu</dt>
-            <dd class="kolom-nomor"><?= $data['nomor_kartu'] ?? '-'; ?></dd>
+            <dd class="kolom-nomor"><?= htmlspecialchars($data['nomor_kartu'] ?? '-'); ?></dd>
           </div>
           <div class="profil__baris">
             <dt>Tipe keanggotaan</dt>
-            <dd><?= $data['tipe'] ?? '-'; ?></dd>
+            <dd><?= htmlspecialchars($data['tipe'] ?? '-'); ?></dd>
           </div>
           <div class="profil__baris">
             <dt>Status kartu</dt>
@@ -108,16 +106,15 @@ if ($data) {
                 if ($status == 'Segera berakhir') $kelas_label = 'label--tenggat';
                 if ($status == 'Menunggu cetak') $kelas_label = 'label--cetak';
               ?>
-              <span class="label <?= $kelas_label; ?>"><?= $status; ?></span>
+              <span class="label <?= $kelas_label; ?>"><?= htmlspecialchars($status); ?></span>
             </dd>
           </div>
           <div class="profil__baris">
             <dt>Berlaku sampai</dt>
-            <dd><?= $data['berlaku_sampai'] ?? '-'; ?></dd>
+            <dd><?= htmlspecialchars($data['berlaku_sampai'] ?? '31 Agustus 2027'); ?></dd>
           </div>
         </dl>
       </section>
-
     </div>
   </main>
 
@@ -147,6 +144,5 @@ if ($data) {
     </dl>
     <p class="identitas__tutup">Tugas Individu Week 1 — Membuat Halaman HTML &amp; CSS</p>
   </footer>
-
 </body>
 </html>

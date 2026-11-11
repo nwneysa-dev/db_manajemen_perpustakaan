@@ -5,7 +5,7 @@ $keyword = isset($_GET['q']) ? mysqli_real_escape_string($conn, $_GET['q']) : ''
 $tipe    = isset($_GET['tipe']) ? $_GET['tipe'] : 'semua';
 $status  = isset($_GET['status']) ? $_GET['status'] : 'semua';
 
-$sql = "SELECT* FROM anggota WHERE 1=1";
+$sql = "SELECT * FROM anggota WHERE 1=1";
 
 if (!empty($keyword)) {
     $sql .= " AND (nama LIKE '%$keyword%' OR nomor_kartu LIKE '%$keyword%')";
@@ -55,11 +55,9 @@ $query = mysqli_query($conn, $sql);
   </header>
 
   <main>
-
     <section class="ringkasan" aria-labelledby="judul-ringkasan">
       <div class="ringkasan__teks">
         <h1 id="judul-ringkasan">Anggota &amp; kartu</h1>
-        <p></p>
       </div>
 
       <dl class="statistik">
@@ -133,9 +131,9 @@ $query = mysqli_query($conn, $sql);
             <?php if (mysqli_num_rows($query) > 0) { ?>
               <?php while($data = mysqli_fetch_assoc($query)){ ?>
               <tr>
-                <td class="kolom-nomor"><?= $data['nomor_kartu']; ?></td>
-                <td><?= $data['nama']; ?></td>
-                <td><?= $data['tipe']; ?></td>
+                <td class="kolom-nomor"><?= htmlspecialchars($data['nomor_kartu']); ?></td>
+                <td><?= htmlspecialchars($data['nama']); ?></td>
+                <td><?= htmlspecialchars($data['tipe']); ?></td>
                 <td>
                   <?php 
                     $stat = $data['status_kartu'];
@@ -143,7 +141,7 @@ $query = mysqli_query($conn, $sql);
                     if ($stat == 'Segera berakhir') $kelas_label = 'label--tenggat';
                     if ($stat == 'Menunggu cetak') $kelas_label = 'label--cetak';
                   ?>
-                  <span class="label <?= $kelas_label; ?>"><?= $stat; ?></span>
+                  <span class="label <?= $kelas_label; ?>"><?= htmlspecialchars($stat); ?></span>
                 </td>
                 <td><a class="tautan-aksi" href="kartu.php?id=<?= $data['id']; ?>">Lihat kartu</a></td>
               </tr>
@@ -157,7 +155,6 @@ $query = mysqli_query($conn, $sql);
         </table>
       </div>
     </section>
-
   </main>
 
   <footer class="identitas">
@@ -186,6 +183,5 @@ $query = mysqli_query($conn, $sql);
     </dl>
     <p class="identitas__tutup">Tugas Individu Week 1 — Membuat Halaman HTML &amp; CSS</p>
   </footer>
-
 </body>
 </html>
